@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "YT Summarizer",
+  "version": "1.0.0",
+  "description": "Summarizes YouTube videos using their transcript",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["preload.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YT Summarizer"
+  }
+}
